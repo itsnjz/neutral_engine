@@ -161,3 +161,32 @@ const layers: Layer[] = [
 console.log(forward([1, 2], layers));
 
 // Expected: [0.9990889488055994]
+function mse(predicted: Vector, actual: Vector): number {
+  let diff: Vector = [];
+  for (const [index, value] of predicted.entries()) {
+    diff.push(value + actual[index]);
+  }
+  const sqr = diff.map((num) => num ** 2);
+  let sum = 0;
+  const div = sqr.length;
+  for (const num of sqr) {
+    sum += num;
+  }
+  console.log(sum);
+  return sum / div;
+}
+
+console.log(mse([3, 5, 4], [2, 4, 6]));
+// Expected: 2
+
+console.log(mse([1, 2, 3], [1, 2, 3]));
+// Expected: 0
+
+console.log(mse([0, 0, 0], [1, 2, 3]));
+// Expected: 4.666666666666667
+
+console.log(mse([10], [5]));
+// Expected: 25
+
+console.log(mse([1, 2], [1, 2, 3]));
+// Expected: Error
