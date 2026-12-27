@@ -1,16 +1,12 @@
-import type { Vector } from "./type";
+import type { Matrix, Vector } from "./type";
 
 function dotProduct(a: number[], b: number[]): number {
   if (a.length !== b.length) {
     throw new Error("Not implemented");
   }
   let sum = 0;
-  // for (let i = 0; i < a.length; i++) {
-  //   sum = sum + a[i] * b[i];
-  // }
-  // return sum;
   for (const [index, num] of a.entries()) {
-    return (sum += num * b[index]);
+    sum += num * b[index];
   }
   return sum;
 }
@@ -29,3 +25,39 @@ function add(a: Vector, b: Vector): Vector {
 }
 
 console.log(add([1, 2, 3], [4, 5, 6]));
+
+function matVecMul(matrix: Matrix, vec: Vector): Vector {
+  return matrix.map((row) => dotProduct(row, vec));
+}
+
+const matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+];
+
+console.log(matVecMul(matrix, [2, 3, 4]));
+
+function matMul(a: Matrix, b: Matrix): Matrix {
+  const result: Matrix = [];
+  for (const row of a) {
+    const newRow: Vector = [];
+    for (let j = 0; j < b[0].length; j++) {
+      const col = b.map((bRow) => bRow[j]);
+      newRow.push(dotProduct(row, col));
+    }
+    result.push(newRow);
+  }
+  return result;
+}
+
+const a = [
+  [1, 2],
+  [3, 4],
+];
+
+const b = [
+  [5, 6],
+  [7, 8],
+];
+
+console.log(matMul(a, b));
