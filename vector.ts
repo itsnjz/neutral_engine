@@ -1,14 +1,12 @@
-type Vector = number[];
-
-function add(a: Vector, b: Vector): Vector {
+export function add(a: Vector, b: Vector): Vector {
   return a.map((val, i) => val + b[i]);
 }
 
-function scale(v: Vector, k: number): Vector {
+export function scale(v: Vector, k: number): Vector {
   return v.map((val) => val * k);
 }
 
-function magnitude(v: Vector): number {
+export function magnitude(v: Vector): number {
   return Math.hypot(...v);
 }
 

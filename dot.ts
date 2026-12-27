@@ -1,4 +1,4 @@
-function dot(a: Vector, b: Vector): number {
+export function dot(a: Vector, b: Vector): number {
   if (a.length !== b.length) {
     throw new Error("Vectors must have the same length");
   }

@@ -1,18 +1,7 @@
-type Matrix = number[][];
-
-function dotss(a: Vector, b: Vector): number {
-  if (a.length !== b.length) {
-    throw new Error("Vector is");
-  }
-  let sum = 0;
-  for (let i = 0; i < a.length; i++) {
-    sum = sum + a[i] * b[i];
-  }
-  return sum;
-}
+import { dot } from "./dot.ts";
 
 function matVecMul(matrix: Matrix, vec: Vector): Vector {
-  return matrix.map((row) => dotss(row, vec));
+  return matrix.map((row) => dot(row, vec));
 }
 
 const scaleMatrix = [
@@ -39,7 +28,7 @@ function matMul(a: Matrix, b: Matrix): Matrix {
     const newRow: Vector = [];
     for (let j = 0; j < b[0].length; j++) {
       const col = b.map((bRow) => bRow[j]);
-      newRow.push(dotss(row, col));
+      newRow.push(dot(row, col));
     }
     result.push(newRow);
   }
