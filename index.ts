@@ -5,8 +5,12 @@ function dotProduct(a: number[], b: number[]): number {
     throw new Error("Not implemented");
   }
   let sum = 0;
-  for (let i = 0; i < a.length; i++) {
-    sum = sum + a[i] * b[i];
+  // for (let i = 0; i < a.length; i++) {
+  //   sum = sum + a[i] * b[i];
+  // }
+  // return sum;
+  for (const [index, num] of a.entries()) {
+    return (sum += num * b[index]);
   }
   return sum;
 }
