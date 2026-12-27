@@ -1,4 +1,4 @@
-import type { Vector } from "./type";
+import type { Vector } from "../type";
 
 export function add(a: Vector, b: Vector): Vector {
   return a.map((val, i) => val + b[i]);

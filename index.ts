@@ -61,3 +61,15 @@ const b = [
 ];
 
 console.log(matMul(a, b));
+
+function relu(x: number): number {
+  return Math.max(0, x);
+}
+
+function sigmoid(x: number): number {
+  return 1 / (1 + Math.exp(-x));
+}
+
+function tanh(x: number): number {
+  return (Math.exp(x) - Math.exp(-x)) / (Math.exp(x) + Math.exp(-x));
+}
