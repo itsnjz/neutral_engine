@@ -188,5 +188,44 @@ console.log(mse([0, 0, 0], [1, 2, 3]));
 console.log(mse([10], [5]));
 // Expected: 25
 
-console.log(mse([1, 2], [1, 2, 3]));
+try {
+  console.log(mse([1, 2], [1, 2, 3]));
+} catch (error) {
+  console.log((error as Error).message);
+}
+// Expected: Vectors must have the same length
 // Expected: Error
+
+type MathFunction = (x: number) => number;
+
+function derivative(fn: MathFunction, x: number, h: number = 0.0001): number {
+  if (!Number.isFinite(h) || h <= 0) {
+    throw new Error("Step size must be positive and finite");
+  }
+  const forward = fn(x + h);
+  const backward = fn(x - h);
+  const diff = forward - backward;
+  return diff / (2 * h);
+}
+
+const square = (x: number) => x ** 2;
+const cube = (x: number) => x ** 3;
+const linear = (x: number) => 5 * x + 2;
+
+console.log(derivative(square, 3));
+// Expected: approximately 6
+
+console.log(derivative(square, -2));
+// Expected: approximately -4
+
+console.log(derivative(cube, 2));
+// Expected: approximately 12
+
+console.log(derivative(linear, 10));
+// Expected: approximately 5
+
+console.log(derivative(Math.sin, 0));
+// Expected: approximately 1
+
+console.log(derivative(square, 0));
+// Expected: 0
