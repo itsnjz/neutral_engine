@@ -73,3 +73,91 @@ function sigmoid(x: number): number {
 function tanh(x: number): number {
   return (Math.exp(x) - Math.exp(-x)) / (Math.exp(x) + Math.exp(-x));
 }
+
+type ActivationFunction = (x: number) => number;
+
+function neuron(
+  inputs: Vector,
+  weights: Vector,
+  bias: number,
+  activation: ActivationFunction,
+): number {
+  let result = 0;
+  result = dotProduct(inputs, weights) + bias;
+  result = activation(result);
+  return result;
+}
+
+console.log(neuron([1, 2], [3, 4], 0, relu));
+// Expected: 11
+
+console.log(neuron([1, 2], [3, 4], -15, relu));
+// Expected: 0
+
+console.log(neuron([0, 0], [1, 1], 0, sigmoid));
+// Expected: 0.5
+
+console.log(neuron([5, 7, 4], [0.8, 0.3, -0.6], -2, sigmoid));
+// Expected: approximately 0.8455
+
+console.log(neuron([1, 2], [1, 1], -3, tanh));
+// Expected: 0
+
+function denseLayer(
+  inputs: Vector,
+  weights: Matrix,
+  biases: Vector,
+  activation: ActivationFunction,
+): Vector {
+  const weightedSums = matVecMul(weights, inputs);
+  const result = add(weightedSums, biases);
+  return result.map(activation);
+}
+
+console.log(
+  denseLayer(
+    [1, 2, 3],
+    [
+      [0.2, 0.4, 0.6],
+      [0.1, 0.3, 0.5],
+    ],
+    [0.5, -0.5],
+    sigmoid,
+  ),
+);
+
+// Expected: approximately [0.9644, 0.8455]
+type Layer = {
+  weights: Matrix;
+  biases: Vector;
+  activation: ActivationFunction;
+};
+
+function forward(inputs: Vector, layers: Layer[]): Vector {
+  let current = inputs;
+  for (const layer of layers) {
+    current = denseLayer(
+      current,
+      layer.weights,
+      layer.biases,
+      layer.activation,
+    );
+  }
+  return current;
+}
+
+const layers: Layer[] = [
+  {
+    weights: [
+      [1, 2],
+      [3, -1],
+    ],
+    biases: [0, 0],
+    activation: relu,
+  },
+  { weights: [[1, 2]], biases: [0], activation: sigmoid },
+];
+
+console.log(forward([1, 2], layers));
+
+// Expected: [0.9990889488055994]
