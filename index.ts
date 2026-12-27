@@ -162,18 +162,18 @@ console.log(forward([1, 2], layers));
 
 // Expected: [0.9990889488055994]
 function mse(predicted: Vector, actual: Vector): number {
-  let diff: Vector = [];
-  for (const [index, value] of predicted.entries()) {
-    diff.push(value + actual[index]);
+  if (predicted.length !== actual.length) {
+    throw new Error("Vectors must have the same length");
   }
-  const sqr = diff.map((num) => num ** 2);
+  if (predicted.length === 0) {
+    throw new Error("Vectors cannot be empty");
+  }
   let sum = 0;
-  const div = sqr.length;
-  for (const num of sqr) {
-    sum += num;
+  for (const [index, value] of predicted.entries()) {
+    const diff = value - actual[index];
+    sum += diff ** 2;
   }
-  console.log(sum);
-  return sum / div;
+  return sum / predicted.length;
 }
 
 console.log(mse([3, 5, 4], [2, 4, 6]));
