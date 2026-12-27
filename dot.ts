@@ -1,3 +1,5 @@
+import type { Vector } from "./type";
+
 export function dot(a: Vector, b: Vector): number {
   if (a.length !== b.length) {
     throw new Error("Vectors must have the same length");

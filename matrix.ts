@@ -1,4 +1,5 @@
 import { dot } from "./dot.ts";
+import type { Matrix, Vector } from "./type.ts";
 
 function matVecMul(matrix: Matrix, vec: Vector): Vector {
   return matrix.map((row) => dot(row, vec));

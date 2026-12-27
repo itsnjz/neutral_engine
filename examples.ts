@@ -1,4 +1,5 @@
 import { dot } from "./dot.ts";
+import type { Vector } from "./type.ts";
 import { add, scale, magnitude } from "./vector.ts";
 
 // dot.ts examples

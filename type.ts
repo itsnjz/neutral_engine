@@ -1,2 +1,2 @@
-type Vector = number[];
-type Matrix = number[][];
+export type Vector = number[];
+export type Matrix = number[][];

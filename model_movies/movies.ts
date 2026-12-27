@@ -3,6 +3,7 @@ interface Movie {
   features: Vector;
 }
 import { dot } from "../dot.ts";
+import type { Vector } from "../type.ts";
 import { magnitude } from "../vector.ts";
 
 const movies: Movie[] = [
